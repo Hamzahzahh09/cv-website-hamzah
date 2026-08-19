@@ -18,8 +18,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
 
       # 3. Install dependencies & Build
       - name: Install & Build
@@ -31,7 +31,9 @@ jobs:
       - name: Prepare Standalone Build
         run: |
           cp -r .next/static .next/standalone/.next/
-          cp -r public .next/standalone/
+          if [ -d "public" ]; then
+            cp -r public .next/standalone/
+          fi
 
       # 5. Upload folder standalone ke Server via SFTP/SCP
       - name: Deploy to Hosting via SCP
@@ -55,4 +57,3 @@ jobs:
             cd ${{ secrets.TARGET_DIR }}
             mkdir -p tmp
             touch tmp/restart.txt
-
